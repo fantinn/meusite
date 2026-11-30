@@ -67,8 +67,46 @@
 
   /* capa */
   .capa { position: relative; min-height: 100svh; display: grid; align-items: end; color: #fff; overflow: hidden; padding: 0; isolation: isolate; }
-  .capa-foto { position: absolute; inset: -6% 0; z-index: -2; will-change: transform; }
+  .capa-foto { position: absolute; inset: 0; z-index: -2; }
   .capa-foto img { width: 100%; height: 100%; object-fit: cover; animation: kenburns 18s ease-out both; }
+  /* fundo vivo: shader em cima da mesma foto (sem vídeo pra baixar); some se não houver WebGL ou com movimento reduzido */
+  .capa-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.4s ease; }
+  .capa-gl.on { opacity: 1; }
+
+  /* capa estilo street (só barbearia): foto cortada na diagonal com pincel dourado, nome gigante em contorno
+     deslizando no fundo, setas correndo e faixa de confiança. Tudo em CSS/SVG, sem imagem extra. */
+  .capa-street, .setas, .selos { display: none; }
+  body[data-tipo="barbearia"] .capa { background: #0b0a09; grid-template-columns: minmax(0, 1fr); }
+  body[data-tipo="barbearia"] .capa-street { display: block; position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+  body[data-tipo="barbearia"] .capa-street::after { content: ''; position: absolute; inset: 0; opacity: .14; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); }
+  body[data-tipo="barbearia"] .capa::before { background: linear-gradient(180deg, rgba(8,7,6,.35) 0%, rgba(8,7,6,0) 30%, rgba(8,7,6,.2) 55%, rgba(11,10,9,.96) 74%); z-index: -1; }
+  body[data-tipo="barbearia"] .capa-foto { clip-path: polygon(0 0, 100% 0, 100% 57%, 0 71%); inset: 0 0 0 0; }
+  .eco { position: absolute; left: 0; bottom: 3%; display: flex; white-space: nowrap; font: 400 clamp(5rem, 24vw, 17rem)/1 var(--display); text-transform: uppercase; color: transparent; -webkit-text-stroke: 1px rgba(201,160,99,.22); animation: eco 40s linear infinite; }
+  .eco span { padding-right: .3em; }
+  @keyframes eco { to { transform: translateX(-50%); } }
+  .pincel { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .pincel path { fill: none; stroke: var(--cor); stroke-width: 5; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 2000; stroke-dashoffset: 2000; animation: pincelar 1.4s cubic-bezier(.6,0,.2,1) .2s forwards; }
+  .pincel path.fino { stroke-width: 2; opacity: .6; animation-delay: .45s; }
+  .pincel .pc-desk { display: none; }
+  @keyframes pincelar { to { stroke-dashoffset: 0; } }
+  body[data-tipo="barbearia"] .setas { display: block; width: min(320px, 70%); overflow: hidden; margin-top: 18px; color: var(--cor); font: 700 1.1rem/1 var(--corpo); letter-spacing: .15em; -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); }
+  .setas span { display: inline-block; white-space: nowrap; animation: setas 6s linear infinite; }
+  @keyframes setas { to { transform: translateX(-50%); } }
+  body[data-tipo="barbearia"] .selos { display: flex; flex-wrap: wrap; gap: 10px 22px; list-style: none; margin: 26px 0 0; padding: 0; font: 600 .78rem/1.2 var(--corpo); letter-spacing: .08em; text-transform: uppercase; color: rgba(243,237,228,.82); }
+  .selos li { display: flex; align-items: center; gap: 8px; }
+  .selos li + li { padding-left: 22px; border-left: 1px solid rgba(243,237,228,.18); }
+  .selos svg { width: 18px; height: 18px; fill: var(--cor); flex: none; }
+  body[data-tipo="barbearia"] .capa-rodape:has(#nota[hidden]) { display: none; }
+  @media (min-width: 900px) {
+    body[data-tipo="barbearia"] .capa { align-items: center; }
+    body[data-tipo="barbearia"] .capa-foto { clip-path: polygon(0 0, 60% 0, 43% 100%, 0 100%); }
+    body[data-tipo="barbearia"] .capa::before { background: linear-gradient(90deg, rgba(8,7,6,.25) 0%, rgba(8,7,6,0) 35%), linear-gradient(180deg, rgba(8,7,6,.45), transparent 25%); }
+    body[data-tipo="barbearia"] .capa-conteudo { width: auto; max-width: none; margin: 0 0 0 55%; padding: 120px 4vw 70px 0; }
+    body[data-tipo="barbearia"] .capa h1 { font-size: clamp(3.6rem, 7.4vw, 8rem); }
+    .eco { bottom: auto; top: 4%; -webkit-text-stroke: 1px rgba(201,160,99,.16); }
+    .pincel .pc-desk { display: inline; }
+    .pincel .pc-cel { display: none; }
+  }
   .capa::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10,8,7,.55) 0%, rgba(10,8,7,.15) 35%, rgba(10,8,7,.82) 100%); }
   .capa-conteudo { padding-block: 120px 56px; }
   .capa .sobre-titulo { color: #fff; opacity: .9; }
@@ -87,10 +125,19 @@
 
   /* faixa corrida */
   .corrida { overflow: hidden; border-block: 1px solid var(--linha); padding: 22px 0; background: var(--fundo); }
-  .corrida-trilho { display: flex; width: max-content; animation: correr 32s linear infinite; }
+  /* anda conforme o scroll (JS): rolar pra baixo empurra a faixa, e ela inclina com a velocidade */
+  .corrida-trilho { display: flex; width: max-content; will-change: transform; }
   .corrida span { font: var(--peso) clamp(1.6rem, 4vw, 2.4rem)/1 var(--display); text-transform: var(--caixa); letter-spacing: var(--aperto); padding-inline: 28px; white-space: nowrap; display: flex; align-items: center; gap: 56px; }
   .corrida span::after { content: '✦'; font-size: .5em; color: var(--cor); }
-  @keyframes correr { to { transform: translateX(-50%); } }
+  .banda.volta { display: none; }
+  /* barbearia: duas faixas cruzadas em X, uma dourada e uma vazada, correndo em sentidos opostos */
+  body[data-tipo="barbearia"] .corrida { position: relative; border: 0; padding: clamp(56px, 9vw, 110px) 0; background: #0b0a09; }
+  body[data-tipo="barbearia"] .banda { position: relative; width: 130%; margin-left: -15%; transform: rotate(var(--r, -4deg)); will-change: transform; contain: layout paint; }
+  body[data-tipo="barbearia"] .banda:first-child { z-index: 2; background: var(--cor); color: #0b0a09; padding: 16px 0; box-shadow: 0 18px 40px rgba(0,0,0,.45); }
+  body[data-tipo="barbearia"] .banda:first-child span::after { color: #0b0a09; content: '✂'; font-size: .6em; }
+  body[data-tipo="barbearia"] .banda.volta { display: block; --r: 3deg; margin-top: calc(-1 * clamp(14px, 3.6vw, 52px)); padding: 14px 0; background: #14110e; border-block: 1px solid rgba(201,160,99,.25); }
+  body[data-tipo="barbearia"] .banda.volta span { color: transparent; -webkit-text-stroke: 1px rgba(243,237,228,.55); }
+  body[data-tipo="barbearia"] .corrida span { font-size: clamp(2rem, 5.5vw, 3.6rem); }
 
   /* sobre */
   .sobre-grade { display: grid; gap: 44px; align-items: center; }
@@ -241,10 +288,20 @@
 <main>
   <section class="capa" id="inicio">
     <div class="capa-foto" id="capa-foto"><img id="capa-img" alt="" fetchpriority="high" decoding="async" /></div>
+    <div class="capa-street" aria-hidden="true">
+      <div class="eco"><span>Barbearia · Barbearia · Barbearia · </span><span>Barbearia · Barbearia · Barbearia · </span></div>
+      <svg class="pincel" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <path class="pc-desk" d="M60 -2 L43 102" />
+        <path class="pc-desk fino" d="M62.4 -2 L45.4 102" />
+        <path class="pc-cel" d="M-2 71 L102 57" />
+        <path class="pc-cel fino" d="M-2 74 L102 60" />
+      </svg>
+    </div>
     <div class="capa-conteudo largura">
       <p class="sobre-titulo anim" style="--d:.15s" id="capa-tipo"></p>
       <h1 id="capa-nome"></h1>
       <p class="capa-sub anim" style="--d:.75s" id="capa-sub"></p>
+      <div class="setas anim" style="--d:.85s" aria-hidden="true"><span>›››››››››››››››››››››››››››››››››››››</span></div>
       <div class="capa-acoes anim" style="--d:.9s">
         <a class="btn btn-zap" href="#agendar">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
@@ -252,6 +309,11 @@
         </a>
         <a class="btn btn-vidro" href="#servicos">Ver serviços</a>
       </div>
+      <ul class="selos anim" style="--d:1s">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3a3 3 0 1 0 2.8 4.1L12 9l-3.2 1.9A3 3 0 1 0 9.8 12L21 5.5V5h-1.5L12 9.3 9.8 8A3 3 0 0 0 6 3Zm0 2a1 1 0 1 1 0 2 1 1 0 0 1 0-2Zm0 10a1 1 0 1 1 0 2 1 1 0 0 1 0-2Zm9-1.5 6 3.5v-.5L16.7 13Z"/></svg>Corte e barba</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16Zm-1 3v6l5 3 1-1.7-4-2.3V7Z"/></svg>Hora marcada</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 1 1-4.1 14.9l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 0 1 12 4Z"/></svg>Agenda no WhatsApp</li>
+      </ul>
       <div class="capa-rodape anim" style="--d:1.1s">
         <span id="nota" hidden></span>
         <span class="rolar">Role para ver</span>
@@ -259,7 +321,7 @@
     </div>
   </section>
 
-  <div class="corrida" aria-hidden="true"><div class="corrida-trilho" id="corrida"></div></div>
+  <div class="corrida" id="corrida-sec" aria-hidden="true"><div class="banda"><div class="corrida-trilho" id="corrida"></div></div><div class="banda volta"><div class="corrida-trilho" id="corrida2"></div></div></div>
 
   <section class="sobre largura" id="sobre">
     <div class="sobre-grade">
@@ -424,7 +486,7 @@
       sub: 'Corte na régua, barba alinhada e hora marcada em {CIDADE}.',
       sobreTitulo: 'Estilo de <em>respeito</em>', sobreTexto: 'Aqui o corte é feito com calma, do jeito que você pediu. Você marca o horário pelo WhatsApp, chega e já senta na cadeira.',
       pilares: [['✂', 'Corte e barba', 'Do degradê na navalha à barba desenhada.'], ['◷', 'Hora marcada', 'Sem fila e sem espera.'], ['✦', 'Ambiente de respeito', 'Lugar pra relaxar enquanto o trabalho é feito.']],
-      corrida: ['Corte', 'Barba', 'Degradê', 'Navalha', 'Pigmentação', 'Sobrancelha'],
+      corrida: ['Corte', 'Barba', 'Degradê', 'Navalha', 'Pigmentação'],
       servicos: [['Corte', '40 min', 40], ['Barba', '30 min', 30], ['Corte + barba', '1h', 60], ['Degradê na navalha', '50 min', 45], ['Pigmentação', '30 min', 35], ['Sobrancelha', '10 min', 15]],
       capa: '1585747860715-2ba37e788b70', sobre: '1503951914875-452162b0f3f1',
       galeria: ['1599351431202-1e0f0137899a', '1647140655214-e4a2d914971f', '1621605815971-fbc98d665033', '1517832606299-7ae9b720a186', '1773904215697-e6c21fc27ac2', '1593702275687-f8b402bf1fb5'],
@@ -493,7 +555,8 @@
 
   // capa: foto no tamanho da tela, título palavra por palavra
   const capa = $('capa-img');
-  capa.sizes = '100vw';
+  capa.crossOrigin = 'anonymous'; // a mesma foto vira textura do fundo vivo (o Unsplash libera CORS)
+  capa.sizes = '130vw'; // a câmera trabalha com zoom de ~1,28x: pede uma foto um pouco maior pra não perder nitidez
   capa.srcset = srcset(cfg.capa, [640, 960, 1400, 2000]);
   capa.src = foto(cfg.capa, 1400);
   $('capa-tipo').textContent = cfg.rotulo + ' · ' + cidade + ', ' + uf;
@@ -503,7 +566,41 @@
 
   // faixa corrida (duplicada para o loop)
   const itens = cfg.corrida.map(t => `<span>${t}</span>`).join('');
-  $('corrida').innerHTML = itens + itens;
+  $('corrida').innerHTML = $('corrida2').innerHTML = itens + itens + itens;
+  // a faixa anda conforme o scroll: um pouco sozinha + o quanto a pessoa rolou; quanto mais rápido rola, mais ela inclina.
+  // Só roda quando está na tela. Movimento reduzido: fica parada.
+  (function faixaNoScroll() {
+    const sec = $('corrida-sec'), t1 = $('corrida'), t2 = $('corrida2'), bandas = sec.querySelectorAll('.banda');
+    const parada = matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]movimento/.test(location.search);
+    if (parada) return;
+    const street = tipo === 'barbearia';
+    // fluidez: a roda do mouse pula de 100 em 100 px, então a faixa não segue o scrollY cru; ela persegue
+    // um alvo com suavização independente do fps (sem degrau). Nada de getBoundingClientRect por quadro (posição em cache)
+    // e só transform (vai pra GPU, sem recalcular layout).
+    let ligado = false, ultimo = 0, ySuave = scrollY, deriva = 0, larg = 1, sk = 0, meio = 0;
+    const medir = () => { larg = t1.scrollWidth / 3 || 1; let o = 0, el = sec; while (el) { o += el.offsetTop; el = el.offsetParent; } meio = o + sec.offsetHeight / 2; };
+    function quadro(now) {
+      if (!ligado) return;
+      const dt = Math.min(50, now - (ultimo || now - 16.7)); ultimo = now;
+      const yAntes = ySuave;
+      ySuave += (scrollY - ySuave) * (1 - Math.exp(-dt / 110)); // ~110 ms de "atraso" macio
+      const vel = (ySuave - yAntes) / dt * 16.7;                  // px por quadro de 60 fps, já suave
+      deriva += dt * 0.035;
+      const off = ((deriva + ySuave * 0.6) % larg + larg) % larg;
+      sk += (Math.max(-10, Math.min(10, vel * 0.25)) - sk) * (1 - Math.exp(-dt / 90));
+      t1.style.transform = `translate3d(${(-off).toFixed(2)}px,0,0) skewX(${(-sk).toFixed(2)}deg)`;
+      t2.style.transform = `translate3d(${(off - larg).toFixed(2)}px,0,0) skewX(${sk.toFixed(2)}deg)`;
+      if (street) { // as faixas abrem o X conforme passam pela tela
+        const p = Math.max(-1, Math.min(1, (meio - ySuave - innerHeight / 2) / innerHeight));
+        bandas[0].style.transform = `rotate(${(-4 + p * 3).toFixed(2)}deg)`;
+        bandas[1].style.transform = `rotate(${(3 - p * 3).toFixed(2)}deg)`;
+      }
+      requestAnimationFrame(quadro);
+    }
+    medir(); addEventListener('resize', medir, { passive: true }); addEventListener('load', medir);
+    if (document.fonts) document.fonts.ready.then(medir);
+    new IntersectionObserver(([e]) => { const v = e.isIntersecting; if (v && !ligado) { ligado = true; ultimo = 0; ySuave = scrollY; medir(); requestAnimationFrame(quadro); } else if (!v) ligado = false; }, { rootMargin: '100px 0px' }).observe(sec);
+  })();
 
   // sobre
   const sobre = $('sobre-img');
@@ -581,7 +678,7 @@
     todos.forEach(el => io.observe(el));
   } else todos.forEach(el => el.classList.add('visivel'));
 
-  // topo sólido, faixa e parallax da capa (um rAF só)
+  // topo sólido e faixa (um rAF só)
   const topo = $('topo'), faixa = $('faixa'), capaFoto = $('capa-foto');
   const calma = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let pendente = false;
@@ -590,10 +687,87 @@
     const y = scrollY, h = innerHeight;
     topo.classList.toggle('solido', y > h * 0.75);
     faixa.classList.toggle('mostra', y > h * 0.6);
-    if (!calma && y < h * 1.2) capaFoto.style.transform = `translate3d(0, ${y * 0.28}px, 0)`;
   }
   addEventListener('scroll', () => { if (!pendente) { pendente = true; requestAnimationFrame(aoRolar); } }, { passive: true });
   aoRolar();
+
+  // fundo vivo da capa: a foto vira uma cena com cara de vídeo (câmera deslizando com profundidade, luz quente passando,
+  // bokeh e grão). Um shader só, ~30 fps, resolução reduzida, pausa fora da tela. Sem WebGL ou com movimento reduzido: fica a foto.
+  function fundoVivo() {
+    // movimento reduzido: sem zoom, deslize nem parallax (o que incomoda o labirinto); ficam só a luz e o bokeh, bem lentos
+    if (navigator.connection && navigator.connection.saveData) return; // economia de dados: fica a foto
+    const calmaGL = calma && !/[?&]movimento/.test(location.search); // ?movimento=1 mostra o efeito completo mesmo com movimento reduzido
+    const celular = matchMedia('(pointer: coarse)').matches;
+    const cv = document.createElement('canvas'); cv.className = 'capa-gl'; cv.setAttribute('aria-hidden', 'true');
+    const gl = cv.getContext('webgl', { alpha: false, antialias: false, depth: false, powerPreference: 'low-power' });
+    if (!gl) return;
+    const vs = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+    // câmera passando de um lado pro outro dentro do salão (travelling lateral, em loop de 16 s): o que está perto
+    // (chão e cantos) passa mais rápido que o fundo, o que dá profundidade. Sem borrão, na resolução cheia da tela
+    const fs = [
+      'precision mediump float;uniform sampler2D u_i;uniform vec2 u_r,u_ir,u_m,u_vp;uniform float u_t,u_c;varying vec2 v;',
+      'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
+      'float io(float x){x=clamp(x,0.,1.);return x<.5?4.*x*x*x:1.-pow(-2.*x+2.,3.)/2.;}',
+      'void main(){',
+      ' float ra=u_r.x/u_r.y,ri=u_ir.x/u_ir.y;',
+      ' vec2 s=ra>ri?vec2(1.,ri/ra):vec2(ra/ri,1.);',
+      ' vec2 uv0=(v-.5)*s+.5;',
+      ' float ph=u_t*6.2832/16.;',
+      ' float px=sin(ph)*(1.-u_c);',
+      ' float near=smoothstep(.35,1.,1.-v.y)*.8+smoothstep(.25,.5,abs(v.x-.5))*.5;',
+      ' float z=1.28+.015*sin(ph*.5);',
+      ' vec2 uv=u_vp+(uv0-u_vp)/z;',
+      ' uv.x+=px*(.06+.03*near)+u_m.x*.008*(1.-u_c);',
+      ' uv.y+=sin(ph*2.)*.006*(1.-u_c)+u_m.y*.008*(1.-u_c);',
+      ' vec3 c=texture2D(u_i,uv).rgb;',
+      ' float w=smoothstep(.32,0.,abs(v.x*.8+v.y*.6-mod(u_t*.06,2.4)+.5));',
+      ' c+=vec3(1.,.72,.45)*w*.07;',
+      ' for(int i=0;i<6;i++){float f=float(i);',
+      '  vec2 q=vec2(h(vec2(f,1.))+sin(u_t*.3+f)*.02,fract(h(vec2(f,2.))+u_t*(.01+.012*h(vec2(f,3.)))));',
+      '  float r=.016+.025*h(vec2(f,4.));',
+      '  c+=vec3(1.,.85,.66)*smoothstep(r,r*.55,length((v-q)*vec2(ra,1.)))*.05*smoothstep(2.5,4.,u_t);}',
+      ' c+=(h(v*u_r+fract(u_t))-.5)*.012;',
+      ' c*=1.-.25*length(v-.5);',
+      ' gl_FragColor=vec4(c,1.);',
+      '}'].join('\n');
+    const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null; };
+    const a = sh(gl.VERTEX_SHADER, vs), b = sh(gl.FRAGMENT_SHADER, fs);
+    if (!a || !b) return;
+    const pr = gl.createProgram(); gl.attachShader(pr, a); gl.attachShader(pr, b); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+    gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const U = n => gl.getUniformLocation(pr, n), uR = U('u_r'), uIR = U('u_ir'), uT = U('u_t'), uM = U('u_m'); gl.uniform1f(U('u_c'), calmaGL ? 1 : 0); gl.uniform2f(U('u_vp'), 0.5, 0.52);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    let ok = false;
+    const tamanho = () => { let q = Math.min(devicePixelRatio || 1, 2) * (celular ? 0.9 : 1); const w = capaFoto.clientWidth, h = capaFoto.clientHeight; if (w * h * q * q > 2.4e6) q = Math.sqrt(2.4e6 / (w * h)); /* teto de ~2,4 MP: tela 4K não vira 8 milhões de pixels por quadro */ cv.width = Math.max(1, Math.round(w * q)); cv.height = Math.max(1, Math.round(h * q)); gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(uR, cv.width, cv.height); };
+    const subir = () => {
+      try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, capa); } catch (e) { return; } // sem CORS: fica a foto
+      gl.uniform2f(uIR, capa.naturalWidth, capa.naturalHeight); tamanho(); ok = true;
+      capaFoto.appendChild(cv); t0 = performance.now(); requestAnimationFrame(() => cv.classList.add('on'));
+    };
+    addEventListener('resize', () => { if (ok) tamanho(); }, { passive: true });
+    let mx = 0, my = 0, tmx = 0, tmy = 0;
+    if (!calmaGL && matchMedia('(pointer: fine)').matches) addEventListener('pointermove', e => { tmx = e.clientX / innerWidth - 0.5; tmy = 0.5 - e.clientY / innerHeight; }, { passive: true });
+    let visivel = true, rodando = false, t0 = performance.now(), ultimo = 0;
+    const tocar = () => { if (!rodando && visivel && !document.hidden) { rodando = true; requestAnimationFrame(quadro); } };
+    function quadro(now) {
+      if (!visivel || document.hidden) { rodando = false; return; }
+      requestAnimationFrame(quadro);
+      if (!ok || now - ultimo < (celular ? 40 : 33)) return; // 25–30 fps basta pra um fundo
+      ultimo = now; mx += (tmx - mx) * 0.06; my += (tmy - my) * 0.06;
+      gl.uniform1f(uT, (now - t0) / 1000); gl.uniform2f(uM, mx, my); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => { visivel = es[0].isIntersecting; tocar(); }).observe(capaFoto);
+    document.addEventListener('visibilitychange', tocar);
+    if (capa.complete && capa.naturalWidth) subir(); else capa.addEventListener('load', subir, { once: true });
+    tocar();
+  }
+  fundoVivo();
 </script>
 </body>
 </html>
