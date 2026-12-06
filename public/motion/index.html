@@ -201,7 +201,7 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; flex-wrap:
 
 <nav id="nav"><div class="wrap">
   <a class="logo" href="#">FAN<i>T</i>IN</a>
-  <a class="btn btn-main magnet" href="#oferta">Quero aprender</a>
+  <a class="btn btn-main magnet js-checkout" href="https://pay.cakto.com.br/kpwr8a8_1370299">Quero aprender</a>
 </div></nav>
 
 <header class="hero">
@@ -328,7 +328,7 @@ const CONFIG = {
   whatsapp: "https://wa.me/5527992864820?text=Quero%20saber%20sobre%20o%20treinamento%20de%20motion",
 };
 document.getElementById("preco").textContent = CONFIG.preco;
-document.getElementById("checkout").href = CONFIG.checkout;
+document.querySelectorAll("#checkout, .js-checkout").forEach((a) => (a.href = CONFIG.checkout));
 
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches && !location.search.includes("motion=1");
