@@ -80,6 +80,7 @@ section.block { padding:clamp(90px, 12vw, 150px) 0; position:relative; }
 .head { max-width:760px; margin-bottom:56px; }
 .head h2 { font-size:clamp(36px, 5vw, 64px); margin:14px 0 18px; }
 .head p { color:var(--muted); font-size:18px; }
+@media (min-width: 961px) { .head h2.one-line { white-space:nowrap; font-size:clamp(36px, 4.2vw, 64px); } }
 .reveal { opacity:0; transform:translateY(40px); }
 
 /* vitrine horizontal */
@@ -209,7 +210,7 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; flex-wrap:
     <div>
       <span class="eyebrow">Treinamento · Motion com IA</span>
       <h1 id="title"><img src="/motion/assets/titulo.webp" width="1740" height="693" alt="Motion nível propaganda. Sem After Effects." /></h1>
-      <p class="lead">Aprenda a criar vídeos com 3D, câmera, luz, partículas e som usando IA. Guia completo, treinamento e eu te acompanhando no passo a passo até o seu motion pronto.</p>
+      <p class="lead">Aprenda a criar vídeos com 3D, câmera, luz, partículas e som usando IA, pelo celular ou pelo computador. Guia completo, treinamento e eu te acompanhando no passo a passo até o seu motion pronto.</p>
       <div class="ctas">
         <a class="btn btn-main magnet" href="#oferta">Quero aprender <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-ghost magnet" href="#estilos">Ver os vídeos</a>
@@ -229,8 +230,8 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; flex-wrap:
 <section class="block showcase" id="estilos">
   <div class="wrap head">
     <span class="eyebrow reveal">Feito com o método</span>
-    <h2 class="reveal">Cinco estilos. <span class="grad">Zero After Effects.</span></h2>
-    <p class="reveal">Cada vídeo foi feito com IA e renderizado num PC comum. No treinamento, você aprende a fazer os seus.</p>
+    <h2 class="reveal one-line">Cinco estilos. <span class="grad">Zero After Effects.</span></h2>
+    <p class="reveal">Cada vídeo foi feito com IA, sem After Effects. No treinamento, você aprende a fazer os seus, pelo celular ou pelo computador.</p>
   </div>
   <div class="wrap arrows"><button data-d="-1" aria-label="Vídeo anterior">←</button><button data-d="1" aria-label="Próximo vídeo">→</button></div>
   <div class="wrap railbox"><div class="rail" id="rail">
@@ -254,8 +255,8 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; flex-wrap:
     <div class="steps" id="steps">
       <div class="line"><i id="lineFill"></i></div>
       <div class="step reveal"><div class="n">01</div><div><h3>Ideia com gancho</h3><p>Uma ideia visual forte e um primeiro segundo que faz a pessoa parar de rolar. Você aprende a criar as suas.</p></div></div>
-      <div class="step reveal"><div class="n">02</div><div><h3>Cena em código</h3><p>A IA escreve o 3D, a câmera, a luz e o texto. Você confere os quadros e pede ajustes específicos, sem abrir programa pesado.</p></div></div>
-      <div class="step reveal"><div class="n">03</div><div><h3>Som e render</h3><p>Trilha criada do zero e sincronizada com cada movimento. Um comando e sai o MP4 vertical: <code>npx hyperframes render</code></p></div></div>
+      <div class="step reveal"><div class="n">02</div><div><h3>Cena em código</h3><p>A IA escreve o 3D, a câmera, a luz e o texto. Você confere os quadros e pede ajustes específicos, sem programa pesado: dá pra fazer até pelo celular.</p></div></div>
+      <div class="step reveal"><div class="n">03</div><div><h3>Som e render</h3><p>Trilha criada do zero e sincronizada com cada movimento. No final sai o MP4 vertical, pronto pra postar.</p></div></div>
     </div>
   </div>
 </section>
@@ -308,6 +309,7 @@ footer .wrap { display:flex; justify-content:space-between; gap:20px; flex-wrap:
     <div class="head"><span class="eyebrow reveal">Dúvidas</span><h2 class="reveal">Perguntas frequentes</h2></div>
     <div class="faq">
       <details class="reveal"><summary>Preciso saber programar?</summary><p>Não precisa saber escrever código. A IA escreve, você direciona, e eu te acompanho em cada etapa.</p></details>
+      <details class="reveal"><summary>Preciso de computador?</summary><p>Não. Dá pra fazer pelo celular ou pelo computador, o que você tiver.</p></details>
       <details class="reveal"><summary>Preciso do After Effects?</summary><p>Não. Todos os exemplos foram feitos com IA, sem After Effects.</p></details>
       <details class="reveal"><summary>As ferramentas são pagas?</summary><p>A maior parte é gratuita. A ferramenta de IA normalmente exige um plano próprio; no treinamento eu te mostro as opções.</p></details>
       <details class="reveal"><summary>Como funciona depois da compra?</summary><p>O guia em PDF é liberado na hora pra você, direto pela plataforma de pagamento, assim que o pagamento é aprovado. Depois eu entro em contato pra combinar o treinamento, a mentoria e o acompanhamento.</p></details>
