@@ -194,18 +194,33 @@
   .chip:hover { transform: translateY(-2px); }
   .chip[aria-pressed="true"] { background: var(--cor); border-color: var(--cor); color: var(--sobre-cor); }
   .escolhidos { font-size: .95rem; opacity: .8; margin-bottom: 28px; }
-  .celular { background: #efe7de; color: #1c2b21; border-radius: 34px; padding: 10px; box-shadow: 0 40px 80px -40px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.08); max-width: 380px; width: 100%; justify-self: center; }
-  .celular-tela { border-radius: 26px; overflow: hidden; background: #e9dfd3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='2' cy='2' r='1' fill='%23000' opacity='.05'/%3E%3C/svg%3E"); padding-bottom: 16px; }
-  .zap-topo { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: #075e54; color: #fff; }
-  .zap-foto { width: 40px; height: 40px; border-radius: 50%; background: var(--cor); color: var(--sobre-cor); display: grid; place-items: center; font-weight: 700; flex: none; }
-  .zap-nome { font-weight: 700; line-height: 1.2; font-size: .98rem; }
-  .zap-status { font-size: .8rem; opacity: .8; }
-  .balao { margin: 20px 14px 0 56px; padding: 12px 14px 20px; background: #d9fdd3; border-radius: 12px 2px 12px 12px; font-size: .98rem; line-height: 1.45; position: relative; min-height: 3.6em; box-shadow: 0 1px 1px rgba(0,0,0,.08); }
-  .balao::after { content: '✓✓'; position: absolute; right: 10px; bottom: 4px; font-size: .7rem; color: #53bdeb; letter-spacing: -2px; }
-  .balao.novo { animation: estalar .35s ease; }
-  @keyframes estalar { 0% { transform: scale(.95); } 60% { transform: scale(1.02); } 100% { transform: none; } }
+  .celular { background: #efe7de; color: #231a17; border-radius: 34px; padding: 10px; box-shadow: 0 40px 80px -40px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.08); max-width: 380px; width: 100%; justify-self: center; }
+  .celular-tela { border-radius: 26px; overflow: hidden; background: #f7f3ee; padding-bottom: 16px; }
+  .app-topo { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: #1f1a18; color: #fff; }
+  .app-foto { width: 40px; height: 40px; border-radius: 50%; background: var(--cor); color: var(--sobre-cor); display: grid; place-items: center; font-weight: 700; flex: none; }
+  .app-nome { font-weight: 700; line-height: 1.2; font-size: .98rem; }
+  .app-status { font-size: .8rem; opacity: .75; }
+  .cartao { margin: 16px 14px 0; padding: 14px 16px; background: #fff; border-radius: 16px; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+  .cartao div { display: flex; justify-content: space-between; gap: 14px; padding: 7px 0; font-size: .93rem; border-bottom: 1px solid rgba(0,0,0,.07); }
+  .cartao div:last-child { border: 0; }
+  .cartao dt { color: #6f625c; }
+  .cartao dd { font-weight: 700; text-align: right; }
   .celular .btn { margin: 16px 14px 0; width: calc(100% - 28px); }
-  .aviso { margin: 12px 16px 0; font-size: .88rem; font-weight: 600; }
+  .celular .btn[disabled] { opacity: .45; cursor: not-allowed; transform: none; }
+  .aviso { margin: 12px 16px 0; font-size: .85rem; color: #6f625c; }
+  .ok { margin: 18px 14px 0; text-align: center; }
+  .ok i { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--zap); color: #fff; font-style: normal; font-size: 1.5rem; animation: estalar .45s ease; }
+  .ok b { display: block; margin-top: 10px; font-size: 1.05rem; }
+  .ok span { display: block; font-size: .9rem; color: #6f625c; }
+  @keyframes estalar { 0% { transform: scale(.6); } 60% { transform: scale(1.1); } 100% { transform: none; } }
+  .agenda-titulo { margin: 18px 16px 8px; font: 700 .72rem var(--corpo); letter-spacing: .14em; text-transform: uppercase; color: #6f625c; }
+  .agenda { margin: 0 14px; display: grid; gap: 6px; }
+  .agenda li { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 12px; background: #fff; font-size: .9rem; }
+  .agenda li b { min-width: 44px; }
+  .agenda li.novo { background: var(--cor); color: var(--sobre-cor); font-weight: 600; }
+  .campo { width: 100%; max-width: 360px; min-height: 48px; padding: 0 18px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--fundo) 25%, transparent); background: transparent; color: inherit; font: 500 1rem var(--corpo); }
+  .campo::placeholder { color: color-mix(in srgb, var(--fundo) 55%, transparent); }
+  .chip[disabled] { opacity: .35; text-decoration: line-through; cursor: not-allowed; transform: none; }
 
   /* google + onde */
   .local-grade { display: grid; gap: 40px; align-items: start; }
@@ -316,7 +331,7 @@
       <ul class="selos anim" style="--d:1s">
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3a3 3 0 1 0 2.8 4.1L12 9l-3.2 1.9A3 3 0 1 0 9.8 12L21 5.5V5h-1.5L12 9.3 9.8 8A3 3 0 0 0 6 3Zm0 2a1 1 0 1 1 0 2 1 1 0 0 1 0-2Zm0 10a1 1 0 1 1 0 2 1 1 0 0 1 0-2Zm9-1.5 6 3.5v-.5L16.7 13Z"/></svg>Corte e barba</li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16Zm-1 3v6l5 3 1-1.7-4-2.3V7Z"/></svg>Hora marcada</li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 1 1-4.1 14.9l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 0 1 12 4Z"/></svg>Agenda no WhatsApp</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 1 1-4.1 14.9l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 0 1 12 4Z"/></svg>Agenda online</li>
       </ul>
       <div class="capa-rodape anim" style="--d:1.1s">
         <span id="nota" hidden></span>
@@ -331,7 +346,7 @@
     <div class="sobre-grade">
       <figure class="sobre-foto" id="sobre-foto">
         <img id="sobre-img" alt="" loading="lazy" decoding="async" />
-        <figcaption class="selo"><b>Hora marcada</b>Você escolhe o horário pelo WhatsApp e chega sem espera.</figcaption>
+        <figcaption class="selo"><b>Hora marcada</b>Você escolhe o horário pelo site e chega sem espera.</figcaption>
       </figure>
       <div>
         <p class="sobre-titulo">Sobre</p>
@@ -349,7 +364,7 @@
           <p class="sobre-titulo">Serviços</p>
           <h2 class="titulo">Escolha o seu <em>e agende</em></h2>
         </div>
-        <p class="apoio">Toque nos serviços que você quer. A mensagem de agendamento já sai pronta.</p>
+        <p class="apoio">Toque nos serviços que você quer e escolha o horário logo abaixo.</p>
       </div>
       <ul class="servicos" id="servicos-lista"></ul>
       <p class="obs">Serviços e valores de exemplo. No site pronto entram os seus.</p>
@@ -365,26 +380,43 @@
 
   <section class="agendar-sec" id="agendar">
     <div class="largura">
-      <p class="sobre-titulo">Agendamento</p>
-      <h2 class="titulo">Marque em <em>um toque</em></h2>
-      <p class="apoio">Escolha o dia e o horário. A mensagem vai direto pro WhatsApp, sem cadastro e sem aplicativo.</p>
+      <p class="sobre-titulo">Agendamento online</p>
+      <h2 class="titulo">Agende <em>pelo site</em></h2>
+      <p class="apoio">É só escolher o serviço, o dia e o horário livre. O horário já fica reservado na agenda, sem troca de mensagens.</p>
       <div class="agendar-grade">
         <div>
-          <p class="rotulo">Dia</p>
+          <p class="rotulo">1. Serviço</p>
+          <div class="chips" id="servs" role="group" aria-label="Serviço"></div>
+          <p class="rotulo">2. Dia</p>
           <div class="chips" id="dias" role="group" aria-label="Dia"></div>
-          <p class="rotulo">Horário</p>
+          <p class="rotulo">3. Horário livre</p>
           <div class="chips" id="horas" role="group" aria-label="Horário"></div>
-          <p class="escolhidos" id="escolhidos">Nenhum serviço escolhido ainda. <a href="#servicos">Escolher serviços</a></p>
+          <p class="rotulo">4. Seu nome</p>
+          <input class="campo" id="cliente" type="text" autocomplete="off" maxlength="30" placeholder="Digite seu nome" aria-label="Seu nome" />
+          <p class="obs">Demonstração: nada é enviado nem salvo. Horários ocupados são de exemplo.</p>
         </div>
         <div class="celular">
           <div class="celular-tela">
-            <div class="zap-topo">
-              <span class="zap-foto" id="inicial" aria-hidden="true"></span>
-              <span><span class="zap-nome" data-nome></span><br /><span class="zap-status">online</span></span>
+            <div class="app-topo">
+              <span class="app-foto" id="inicial" aria-hidden="true"></span>
+              <span><span class="app-nome" data-nome></span><br /><span class="app-status" id="app-status">Seu agendamento</span></span>
             </div>
-            <p class="balao" id="balao" aria-live="polite"></p>
-            <button class="btn btn-zap" id="enviar" type="button">Enviar no WhatsApp</button>
-            <p class="aviso" id="aviso" hidden></p>
+            <div id="passo-resumo">
+              <dl class="cartao">
+                <div><dt>Serviço</dt><dd id="r-serv"></dd></div>
+                <div><dt>Quando</dt><dd id="r-quando"></dd></div>
+                <div><dt>Duração</dt><dd id="r-dur"></dd></div>
+                <div><dt>Valor</dt><dd id="r-valor"></dd></div>
+              </dl>
+              <button class="btn btn-zap" id="confirmar" type="button" disabled>Confirmar horário</button>
+              <p class="aviso" id="aviso"></p>
+            </div>
+            <div id="passo-ok" hidden aria-live="polite">
+              <div class="ok"><i aria-hidden="true">✓</i><b>Horário reservado</b><span id="ok-texto"></span></div>
+              <p class="agenda-titulo" id="agenda-titulo"></p>
+              <ul class="agenda" id="agenda"></ul>
+              <button class="btn btn-cor" id="outro" type="button">Fazer outro agendamento</button>
+            </div>
           </div>
         </div>
       </div>
@@ -425,7 +457,7 @@
   <div class="largura">
     <p class="sobre-titulo">Modelo exclusivo</p>
     <h2 class="titulo">Este site foi feito para <em data-nome></em></h2>
-    <p>O site pronto vai ao ar em até 7 dias, com os seus serviços, as suas fotos e o seu WhatsApp, e aparece no Google quando alguém procura pelo seu negócio.</p>
+    <p>O site pronto vai ao ar em até 7 dias, com os seus serviços, as suas fotos e o seu WhatsApp, e aparece no Google quando alguém procura pelo seu negócio. Pode ser só o site ou o site com agendamento online.</p>
     <a class="btn btn-cor" data-quero href="https://wa.me/5527992864820">Quero esse site</a>
     <small>Feito por Gabriel Fantin, <span id="feito">do Espírito Santo</span>. <a href="https://fantin.tech">fantin.tech</a></small>
   </div>
@@ -488,7 +520,7 @@
     barbearia: {
       rotulo: 'Barbearia', busca: 'barbearia', padrao: 'Sua Barbearia', cor: '#0e0d0c',
       sub: 'Corte na régua, barba alinhada e hora marcada em {CIDADE}.',
-      sobreTitulo: 'Estilo de <em>respeito</em>', sobreTexto: 'Aqui o corte é feito com calma, do jeito que você pediu. Você marca o horário pelo WhatsApp, chega e já senta na cadeira.',
+      sobreTitulo: 'Estilo de <em>respeito</em>', sobreTexto: 'Aqui o corte é feito com calma, do jeito que você pediu. Você marca o horário pelo site, chega e já senta na cadeira.',
       pilares: [['✂', 'Corte e barba', 'Do degradê na navalha à barba desenhada.'], ['◷', 'Hora marcada', 'Sem fila e sem espera.'], ['✦', 'Ambiente de respeito', 'Lugar pra relaxar enquanto o trabalho é feito.']],
       corrida: ['Corte', 'Barba', 'Degradê', 'Navalha', 'Pigmentação'],
       servicos: [['Corte', '40 min', 40], ['Barba', '30 min', 30], ['Corte + barba', '1h', 60], ['Degradê na navalha', '50 min', 45], ['Pigmentação', '30 min', 35], ['Sobrancelha', '10 min', 15]],
@@ -499,7 +531,7 @@
       rotulo: 'Salão de beleza', busca: 'salão de beleza', padrao: 'Seu Salão', cor: '#f7f1ec',
       sub: 'Cabelo, cor e cuidado em {CIDADE}. Marque seu horário em um toque.',
       sobreTitulo: 'Beleza com <em>cuidado</em>', sobreTexto: 'Cada atendimento começa ouvindo o que você quer. Do corte à cor, tudo feito com calma e produtos profissionais.',
-      pilares: [['✂', 'Corte e cor', 'Do corte à mecha, feito pra você.'], ['◷', 'Hora marcada', 'Você escolhe o horário pelo WhatsApp.'], ['✦', 'Produtos profissionais', 'Tratamento de salão, resultado que dura.']],
+      pilares: [['✂', 'Corte e cor', 'Do corte à mecha, feito pra você.'], ['◷', 'Hora marcada', 'Você escolhe o horário pelo próprio site.'], ['✦', 'Produtos profissionais', 'Tratamento de salão, resultado que dura.']],
       corrida: ['Corte', 'Coloração', 'Mechas', 'Escova', 'Hidratação', 'Penteado'],
       servicos: [['Corte feminino', '1h', 70], ['Escova', '45 min', 50], ['Coloração', '2h', 150], ['Mechas', '3h', 250], ['Hidratação', '1h', 80], ['Penteado', '1h', 120]],
       capa: '1633681926022-84c23e8cb2d6', sobre: '1560869713-7d0a29430803',
@@ -508,7 +540,7 @@
     manicure: {
       rotulo: 'Nail designer', busca: 'manicure', padrao: 'Seu Studio', cor: '#fbf3f2',
       sub: 'Unhas impecáveis, feitas com calma em {CIDADE}. Agende em um toque.',
-      sobreTitulo: 'Detalhe que <em>faz diferença</em>', sobreTexto: 'Esmaltação, alongamento e cuidado com acabamento de verdade. Você marca pelo WhatsApp e é atendida no horário.',
+      sobreTitulo: 'Detalhe que <em>faz diferença</em>', sobreTexto: 'Esmaltação, alongamento e cuidado com acabamento de verdade. Você marca pelo site e é atendida no horário.',
       pilares: [['✦', 'Acabamento perfeito', 'Cutícula, formato e brilho no detalhe.'], ['◷', 'Hora marcada', 'Sem espera, no seu horário.'], ['✓', 'Material esterilizado', 'Cuidado com você do início ao fim.']],
       corrida: ['Manicure', 'Pedicure', 'Gel', 'Alongamento', 'Blindagem', 'Nail art'],
       servicos: [['Manicure', '45 min', 35], ['Pedicure', '45 min', 40], ['Esmaltação em gel', '1h', 70], ['Alongamento em gel', '2h', 150], ['Manutenção', '1h30', 90], ['Blindagem', '1h', 60]],
@@ -519,7 +551,7 @@
       rotulo: 'Design de sobrancelha', busca: 'design de sobrancelha', padrao: 'Seu Studio', cor: '#f6f1ea',
       sub: 'Sobrancelhas e cílios desenhados para o seu rosto em {CIDADE}.',
       sobreTitulo: 'Olhar <em>marcante</em>', sobreTexto: 'O desenho respeita o formato do seu rosto. Natural, alinhado e feito com técnica, do design ao lash lifting.',
-      pilares: [['✦', 'Design personalizado', 'Feito para o formato do seu rosto.'], ['◷', 'Hora marcada', 'Agende pelo WhatsApp em segundos.'], ['✓', 'Técnica e cuidado', 'Resultado natural e duradouro.']],
+      pilares: [['✦', 'Design personalizado', 'Feito para o formato do seu rosto.'], ['◷', 'Hora marcada', 'Agende pelo site em segundos.'], ['✓', 'Técnica e cuidado', 'Resultado natural e duradouro.']],
       corrida: ['Design', 'Henna', 'Brow lamination', 'Micropigmentação', 'Lash lifting', 'Cílios'],
       servicos: [['Design de sobrancelha', '40 min', 40], ['Design com henna', '50 min', 55], ['Brow lamination', '1h', 120], ['Micropigmentação', '2h', 350], ['Lash lifting', '1h', 120], ['Extensão de cílios', '2h', 150]],
       capa: '1595550912256-b24059bb08e8', sobre: '1589710751893-f9a6770ad71b',
@@ -624,48 +656,78 @@
   // mapa real da cidade
   $('mapa').src = 'https://maps.google.com/maps?q=' + encodeURIComponent(cidade + ', ' + uf) + '&z=13&output=embed';
 
-  // serviços + agendamento
+  // serviços + agendamento (demonstração do sistema: nada é enviado nem salvo)
   const escolhidos = new Set();
   $('servicos-lista').innerHTML = cfg.servicos.map(([s, t, p]) => `<li class="revela"><button class="servico" type="button" aria-pressed="false" data-s="${s}"><span class="servico-nome">${s}</span><span class="servico-preco"><small>a partir de</small>R$ ${p}</span><span class="servico-info"><span class="servico-marca" aria-hidden="true"></span>${t}</span></button></li>`).join('');
-  $('servicos-lista').addEventListener('click', e => {
-    const b = e.target.closest('.servico'); if (!b) return;
-    const on = b.getAttribute('aria-pressed') !== 'true';
-    b.setAttribute('aria-pressed', String(on));
-    on ? escolhidos.add(b.dataset.s) : escolhidos.delete(b.dataset.s);
+  $('servs').innerHTML = cfg.servicos.map(([s]) => `<button class="chip" type="button" aria-pressed="false" data-s="${s}">${s}</button>`).join('');
+  function alternar(e) {
+    const b = e.target.closest('[data-s]'); if (!b) return;
+    const s = b.dataset.s;
+    escolhidos.has(s) ? escolhidos.delete(s) : escolhidos.add(s);
+    document.querySelectorAll('[data-s]').forEach(x => x.setAttribute('aria-pressed', String(escolhidos.has(x.dataset.s))));
     atualizar();
-  });
-  const SEMANA = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+  }
+  $('servicos-lista').addEventListener('click', alternar);
+  $('servs').addEventListener('click', alternar);
+
+  const SEMANA = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+  const HORAS = ['09:00', '10:00', '11:00', '13:30', '14:30', '15:30', '16:30', '17:30'];
   const dias = [];
-  for (let d = new Date(), i = 0; dias.length < 5 && i < 9; i++, d.setDate(d.getDate() + 1)) { if (d.getDay() === 0) continue; dias.push(i === 0 ? 'hoje' : i === 1 ? 'amanhã' : SEMANA[d.getDay()]); }
-  let dia = '', hora = '';
-  function grupo(id, lista, cb) {
-    const box = $(id);
-    lista.forEach(v => {
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'chip'; b.textContent = v.charAt(0).toUpperCase() + v.slice(1); b.setAttribute('aria-pressed', 'false');
-      b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; box.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', String(on)); cb(on ? v : ''); atualizar(); });
-      box.appendChild(b);
-    });
+  for (let d = new Date(), i = 0; dias.length < 6 && i < 10; i++, d.setDate(d.getDate() + 1)) {
+    if (d.getDay() === 0) continue;
+    dias.push({ data: new Date(d), rotulo: i === 0 ? 'Hoje' : i === 1 ? 'Amanhã' : SEMANA[d.getDay()] + ' ' + d.getDate() });
   }
-  grupo('dias', dias, v => { dia = v; });
-  grupo('horas', ['9h', '10h30', '14h', '16h', '18h'], v => { hora = v; });
-  function mensagem() {
-    const it = [...escolhidos];
-    const quando = dia && hora ? `${dia} às ${hora}` : dia || (hora ? `às ${hora}` : '');
-    if (!it.length && !quando) return 'Olá! Quero agendar um horário.';
-    const texto = !it.length ? 'um horário' : it.length === 1 ? it[0].toLowerCase() : (it.slice(0, -1).join(', ') + ' e ' + it[it.length - 1]).toLowerCase();
-    return quando ? `Olá! Quero agendar ${texto}. Pode ser ${quando}?` : `Olá! Quero agendar: ${texto}. Tem horário essa semana?`;
+  const reservados = new Set();
+  const semente = t => [...t].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 997, 7);
+  const passou = (d, h) => { const [hh, mm] = h.split(':').map(Number); const x = new Date(d.data); x.setHours(hh, mm, 0, 0); return x <= new Date(); };
+  const horasDoDia = d => d.data.getDay() === 6 ? HORAS.filter(h => h < '17:00') : HORAS;
+  const ocupado = (d, h) => reservados.has(d.data.toDateString() + h) || semente(d.data.toDateString() + h) % 3 === 0;
+  const livre = (d, h) => !ocupado(d, h) && !passou(d, h);
+  let dia = dias.find(d => horasDoDia(d).some(h => livre(d, h))) || dias[0], hora = '';
+
+  function desenharAgenda() {
+    $('dias').innerHTML = dias.map((d, i) => `<button class="chip" type="button" data-i="${i}" aria-pressed="${d === dia}" ${horasDoDia(d).some(h => livre(d, h)) ? '' : 'disabled'}>${d.rotulo}</button>`).join('');
+    $('horas').innerHTML = horasDoDia(dia).map(h => `<button class="chip" type="button" data-h="${h}" aria-pressed="${h === hora}" ${livre(dia, h) ? '' : 'disabled'}>${h}</button>`).join('');
   }
-  const balao = $('balao');
+  $('dias').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b) return; dia = dias[b.dataset.i]; hora = ''; desenharAgenda(); atualizar(); });
+  $('horas').addEventListener('click', e => { const b = e.target.closest('[data-h]'); if (!b) return; hora = b.dataset.h; desenharAgenda(); atualizar(); });
+
+  const itens_ = () => cfg.servicos.filter(([s]) => escolhidos.has(s));
+  const minutos = t => { const h = /(\d+)h/.exec(t), m = /(\d+) ?min/.exec(t) || /h(\d+)/.exec(t); return (h ? +h[1] * 60 : 0) + (m ? +m[1] : 0); };
+  const duracao = m => m < 60 ? m + ' min' : Math.floor(m / 60) + 'h' + (m % 60 ? String(m % 60).padStart(2, '0') : '');
   function atualizar() {
-    balao.textContent = mensagem();
-    balao.classList.remove('novo'); void balao.offsetWidth; balao.classList.add('novo');
-    const it = [...escolhidos];
-    $('escolhidos').innerHTML = it.length ? 'Escolhido: <b>' + it.join(', ') + '</b>' : 'Nenhum serviço escolhido ainda. <a href="#servicos">Escolher serviços</a>';
+    const it = itens_();
+    $('r-serv').textContent = it.length ? it.map(x => x[0]).join(', ') : 'Escolha acima';
+    $('r-quando').textContent = hora ? `${dia.rotulo} às ${hora}` : 'Escolha o horário';
+    $('r-dur').textContent = it.length ? duracao(it.reduce((a, x) => a + minutos(x[1]), 0)) : '-';
+    $('r-valor').textContent = it.length ? 'a partir de R$ ' + it.reduce((a, x) => a + x[2], 0) : '-';
+    const pronto = it.length && hora;
+    $('confirmar').disabled = !pronto;
+    $('aviso').textContent = pronto ? '' : 'Escolha o serviço e o horário para confirmar.';
   }
-  balao.textContent = mensagem();
+  const limpo = t => t.replace(/[<>&"]/g, '').trim();
+  $('confirmar').addEventListener('click', () => {
+    const quem = limpo($('cliente').value) || 'Você';
+    const serv = itens_().map(x => x[0]).join(', ');
+    reservados.add(dia.data.toDateString() + hora);
+    const exemplos = tipo === 'barbearia' ? ['André', 'Bruno', 'Caio', 'Diego', 'Edu', 'Felipe'] : ['Ana', 'Bruna', 'Carla', 'Dani', 'Elaine', 'Fernanda'];
+    const linhas = horasDoDia(dia).filter(h => ocupado(dia, h) || h === hora).map(h => h === hora
+      ? `<li class="novo"><b>${h}</b><span>${quem} · ${serv}</span></li>`
+      : `<li><b>${h}</b><span>${exemplos[semente(h) % 6]} · ${cfg.servicos[semente(h + dia.rotulo) % cfg.servicos.length][0]}</span></li>`);
+    $('agenda').innerHTML = linhas.join('');
+    $('ok-texto').textContent = `${dia.rotulo} às ${hora} · ${serv}`;
+    $('agenda-titulo').textContent = 'Como fica na sua agenda · ' + dia.rotulo;
+    $('app-status').textContent = 'Agenda do dia';
+    $('passo-resumo').hidden = true; $('passo-ok').hidden = false;
+    desenharAgenda();
+    $('passo-ok').closest('.celular').scrollIntoView({ block: 'nearest' });
+  });
+  $('outro').addEventListener('click', () => {
+    hora = ''; $('passo-ok').hidden = true; $('passo-resumo').hidden = false; $('app-status').textContent = 'Seu agendamento';
+    desenharAgenda(); atualizar();
+  });
+  desenharAgenda(); atualizar();
   $('inicial').textContent = nome.replace(/^(studiio|studio|salão|salao|espaço|espaco|estúdio|estudio|barbearia|barber)\s+((da|do|de|das|dos)\s+)?/i, '').charAt(0).toUpperCase();
-  $('enviar').addEventListener('click', () => { const a = $('aviso'); a.textContent = `No site pronto, essa mensagem chega direto no WhatsApp de ${nome}.`; a.hidden = false; });
 
   // proposta
   $('feito').textContent = uf === 'SP' ? 'do Vale do Paraíba' : 'do Espírito Santo';
